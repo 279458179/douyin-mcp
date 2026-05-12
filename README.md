@@ -31,7 +31,7 @@
 
 ```bash
 # 克隆项目
-git clone https://github.com/your-username/douyin-mcp.git
+git clone https://github.com/279458179/douyin-mcp.git
 cd douyin-mcp
 
 # 安装依赖
