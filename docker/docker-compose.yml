@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  douyin-mcp:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: douyin-mcp
+    restart: unless-stopped
+    init: true
+    tty: true
+    ports:
+      - "18070:18070"
+    volumes:
+      - "./data:/app/data"
+      - "./videos:/app/videos"
+      - "./images:/app/images"
+    environment:
+      - ROD_BROWSER_BIN=/usr/bin/google-chrome
+      - COOKIES_PATH=/app/data/cookies.json
+      - DY_HEADLESS=true
+      # - DY_PROXY=http://your-proxy:port  # Uncomment if needed
+    # Resource limits
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+        reservations:
+          memory: 512M
+
+# Optional: Use external Chrome browser via remote debugging
+# services:
+#   chrome:
+#     image: browserless/chrome:latest
+#     ports:
+#       - "3000:3000"
+#     environment:
+#       - CONNECTION_TIMEOUT=60000
+
+# volumes:
+#   data:
+#   videos:
+#   images:
